@@ -134,7 +134,7 @@ class Score:
         self.score = 0
 
         self.img = self.fonto.render(f"score: {self.score}", 0, self.color)
-        self.x, self.y = [100, 50]
+        self.x, self.y = [100, HEIGHT - 50]
 
     def update(self, screen: pg.Surface):
         self.img = self.fonto.render(f"Score: {self.score}", True, self.color)
@@ -183,7 +183,7 @@ def main():
                             beams[j] = None
 
         bombs = [bomb for bomb in bombs if bomb is not None]
-        beams = [beam for beam in beams if beam is not None]
+        beams = [beam for beam in beams if beam is not None and check_bound(beam.rct) == (True, True)]
         score.score = NUM_OF_BOMBS - len(bombs)
 
         if not bombs:
