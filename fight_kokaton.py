@@ -154,11 +154,8 @@ class Explosion:
         self.life -= 1
  
         if self.life >= 0: 
-            img = self.imglst[self.life % 2]
+            img = self.imglst[self.life // 5 % 2]
             screen.blit(img, self.rct.center)
-
-
-
 
 def main():
     pg.display.set_caption("たたかえ！こうかとん")
