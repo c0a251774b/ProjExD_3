@@ -174,6 +174,10 @@ def main():
         for i, _ in enumerate(bombs):
             if bird.rct.colliderect(bombs[i].rct):
                 # ゲームオーバー時に，こうかとん画像を切り替え，1秒間表示させる
+                fonto = pg.font.Font(None, 80)
+                txt = fonto.render("Game Over", True, (255, 0, 0))
+                screen.blit(txt, [WIDTH//2-150, HEIGHT//2])
+                
                 bird.change_img(8, screen)
                 pg.display.update()
                 time.sleep(1)
@@ -192,17 +196,6 @@ def main():
             pg.display.update()
             time.sleep(1)                    
 
-            return
-
-        if bird.rct.colliderect(bomb.rct):
-            # ゲームオーバー時に，こうかとん画像を切り替え，1秒間表示させる
-            fonto = pg.font.Font(None, 80)
-            txt = fonto.render("Game Over", True, (255, 0, 0))
-            screen.blit(txt, [WIDTH//2-150, HEIGHT//2])
-            
-            bird.change_img(8, screen)
-            pg.display.update()
-            time.sleep(1)
             return
 
         key_lst = pg.key.get_pressed()
