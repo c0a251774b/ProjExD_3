@@ -147,6 +147,7 @@ def main():
     bg_img = pg.image.load("fig/pg_bg.jpg")
     bird = Bird((300, 200))
     bombs = [Bomb((255, 0, 0), 10) for _ in range(NUM_OF_BOMBS)]
+    beams = []
     beam = None  # ゲーム初期化時にはビームは存在しない
     clock = pg.time.Clock()
     tmr = 0
@@ -158,7 +159,8 @@ def main():
                 return
             
             if event.type == pg.KEYDOWN and event.key == pg.K_SPACE:
-                beam = Beam(bird)            
+                beams.append(Beam(bird)) 
+
         screen.blit(bg_img, [0, 0])
 
         for i, _ in enumerate(bombs):
@@ -172,14 +174,16 @@ def main():
                 pg.display.update()
                 time.sleep(1)
                 return
-
-            if bombs[i] is not None:
-                if beam is not None:
-                    if bombs[i].rct.colliderect(beam.rct):
-                        bombs[i] = None
-                        beam = None
+            
+            for i, _ in enumerate(beams):
+                if bombs[i] is not None:
+                    if beam is not None:
+                        if bombs[i].rct.colliderect(beam.rct):
+                            bombs[i] = None
+                            beams[i] = None
 
         bombs = [bomb for bomb in bombs if bomb is not None]
+        beams = [beam for beam in beams if beam is not None]
         score.score = NUM_OF_BOMBS - len(bombs)
 
         if not bombs:
@@ -192,12 +196,11 @@ def main():
         key_lst = pg.key.get_pressed()
         bird.update(key_lst, screen)
         
-        if beam is not None:
-            beam.update(screen)   
+        for beam in beams:
+            beam.update(screen)    
         
         for bomb in bombs:
-            if bomb is not None:
-                bomb.update(screen)
+            bomb.update(screen)
         score.update(screen)
         pg.display.update()
         tmr += 1
