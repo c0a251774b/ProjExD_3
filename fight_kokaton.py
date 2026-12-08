@@ -107,6 +107,9 @@ class Beam:
         self.rct.left = bird.rct.right
 
     def update(self, screen: pg.Surface):
+        """
+        ビームがまっすぐ飛ぶように座標を更新する
+        """
         if check_bound(self.rct) == (True, True):
             self.rct.move_ip(self.vx, self.vy)
             screen.blit(self.img, self.rct)
@@ -154,6 +157,9 @@ class Score:
         self.x, self.y = [100, HEIGHT - 50]
 
     def update(self, screen: pg.Surface):
+        """
+        scoreの表示を更新する
+        """
         self.img = self.fonto.render(f"Score: {self.score}", True, self.color)
         screen.blit(self.img, [self.x, self.y])
 
@@ -171,6 +177,9 @@ class Explosion:
         self.life = 100
 
     def update(self, screen: pg.Surface):
+        """
+        爆発のimgを交互に表示する
+        """
         self.life -= 1
  
         if self.life >= 0: 
