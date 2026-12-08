@@ -175,12 +175,12 @@ def main():
                 time.sleep(1)
                 return
             
-            for i, _ in enumerate(beams):
+            for j, _ in enumerate(beams):
                 if bombs[i] is not None:
-                    if beam is not None:
-                        if bombs[i].rct.colliderect(beam.rct):
+                    if beams[j] is not None:
+                        if bombs[i].rct.colliderect(beams[j].rct):
                             bombs[i] = None
-                            beams[i] = None
+                            beams[j] = None
 
         bombs = [bomb for bomb in bombs if bomb is not None]
         beams = [beam for beam in beams if beam is not None]
