@@ -2,6 +2,7 @@ import os
 import random
 import sys
 import time
+import math
 import pygame as pg
 
 
@@ -57,6 +58,8 @@ class Bird:
         self.rct: pg.Rect = self.img.get_rect()
         self.rct.center = xy
 
+        self.dire = (+5, 0)
+
     def change_img(self, num: int, screen: pg.Surface):
         """
         こうかとん画像を切り替え，画面に転送する
@@ -82,15 +85,23 @@ class Bird:
             self.rct.move_ip(-sum_mv[0], -sum_mv[1])
         if not (sum_mv[0] == 0 and sum_mv[1] == 0):
             self.img = __class__.imgs[tuple(sum_mv)]
+            self.dire = sum_mv
         screen.blit(self.img, self.rct)  
 
 class Beam:
     def __init__(self, bird: Bird):
-        self.img = pg.image.load("fig/beam.png")
+        # self.img = pg.image.load("fig/beam.png")
+
+        self.vx, self.vy = bird.dire
+
+        theta = math.atan2(-self.vy, self.vx)
+        angle = math.degrees(theta)
+
+        self.img = pg.transform.rotozoom(pg.image.load("fig/beam.png"), angle, 1.0)
+
         self.rct = self.img.get_rect()
         self.rct.centery = bird.rct.centery
         self.rct.left = bird.rct.right
-        self.vx, self.vy = +5, 0
 
     def update(self, screen: pg.Surface):
         if check_bound(self.rct) == (True, True):
