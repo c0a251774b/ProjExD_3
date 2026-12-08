@@ -89,6 +89,9 @@ class Bird:
         screen.blit(self.img, self.rct)  
 
 class Beam:
+    """
+    こうかとんが放つビームを管理するクラス
+    """
     def __init__(self, bird: Bird):
         # self.img = pg.image.load("fig/beam.png")
 
@@ -139,6 +142,9 @@ class Bomb:
         screen.blit(self.img, self.rct)
 
 class Score:
+    """
+    scoreの表示を管理するクラス
+    """
     def __init__(self):
         self.fonto = pg.font.Font(None, 50)
         self.color = (0, 0, 255)
@@ -152,6 +158,9 @@ class Score:
         screen.blit(self.img, [self.x, self.y])
 
 class Explosion:
+    """
+    爆弾が消失するときのエフェクトに関するクラス
+    """
     def __init__(self, rct: pg.Rect):
         self.img = pg.image.load("fig/explosion.gif")
         self.rct = self.img.get_rect()
